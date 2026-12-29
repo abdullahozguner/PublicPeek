@@ -1,0 +1,106 @@
+<p align="center">
+  <img src="src/logo.svg" width="72" height="72" alt="">
+</p>
+<h1 align="center">PublicPeek</h1>
+<p align="center"><strong>See what you’re about to share.</strong></p>
+<p align="center">
+  <a href="https://github.com/abdullahozguner/PublicPeek/releases/tag/v0.3.0"><img src="docs/media/release.svg" height="21" alt="Release v0.3.0"></a>
+  <a href="PRIVACY.md"><img src="docs/media/privacy.svg" height="21" alt="Local processing"></a>
+  <a href="#quickstart"><img src="docs/media/node.svg" height="21" alt="Node.js 24.12 or later"></a>
+  <a href="docs/HISTORY.md"><img src="docs/media/git.svg" height="21" alt="Git 2.45 or later for the history command"></a>
+  <a href="LICENSE"><img src="docs/media/license.svg" height="21" alt="MIT license"></a>
+</p>
+<p align="center">
+  <strong><a href="https://abdullahozguner.github.io/PublicPeek/">Open&nbsp;live&nbsp;demo&nbsp;→</a></strong> ·
+  <a href="https://github.com/abdullahozguner/PublicPeek/releases/download/v0.3.0/PublicPeek-v0.3.0-offline.zip">Offline&nbsp;sample&nbsp;ZIP</a> ·
+  <a href="#quickstart">Run&nbsp;locally</a> ·
+  <a href="#compare-git-histories">Git&nbsp;history</a>
+</p>
+
+Before you send a ZIP or paste code into a prompt, check what each recipient could see. PublicPeek inspects a folder in your browser, highlights possible secrets and lets you remove files before export. A separate read-only command checks what earlier Git commits could still reveal.
+
+**No account or upload required.** The [live app](https://abdullahozguner.github.io/PublicPeek/) opens a fictional project. Try the ZIP review without picking a file.
+
+<picture>
+  <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="docs/media/phone-dark.png">
+  <source media="(max-width: 540px)" srcset="docs/media/phone.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/desktop-dark.png">
+  <img src="docs/media/desktop.png" alt="PublicPeek flags a sample configuration file. The tree shows ten selected originals. The comparison shows ten masked text files and twelve simulated GitHub files.">
+</picture>
+
+## Review a ZIP
+
+1. In **orbit-web**, 10 of 13 files start included. Look at `.env.local`. The filename and a possible credential are flagged. The preview masks the value.
+2. In this fictional sample, choose **Review & include**, then **Include original**. The ZIP now has 11 files. Open **Review ZIP** and see which file needs attention.
+3. Choose **Exclude** beside `.env.local`. Check the remaining ten paths and confirm the selection. **Download original files (.zip)** saves `publicpeek-reviewed.zip`. Any selection change clears the confirmation.
+4. Open **View Git history report** to see why deleting a file can leave a trace. **Reset** clears the session.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/desktop-zip.png">
+  <img src="docs/media/walkthrough.gif" alt="Recorded walkthrough of the sample. Include a flagged file, remove it during ZIP review, confirm the remaining originals, download and compare complete and partial Git reports.">
+</picture>
+
+[Desktop ZIP review](docs/media/desktop-zip.png) · [Mobile ZIP review](docs/media/mobile.png) · [Mobile report](docs/media/mobile-history.png) · [Dark theme](docs/media/desktop-dark.png)
+
+| Sharing option | What a recipient could see |
+| --- | --- |
+| ZIP archive | Selected relative paths and original bytes. **Masking never changes a ZIP.** |
+| AI text | Text from selected, scanned files with recognized matches masked. You decide whether to copy it. No AI service is connected. |
+| GitHub | A fixed simulation for the sample. Real folders show **Unknown** because a folder cannot establish tracking, ignore rules or repository visibility. |
+
+For your own files, choose or drop a folder, or use **Choose files** in the adjacent menu. Check the manifest against what you meant to share. Use `/` to search, Tab and arrow keys to navigate, Space to change a checkbox and Escape to close dialogs. On narrow screens switch between **Files** and **Inspect**.
+
+## Quickstart
+
+Choose the [full browser app](https://abdullahozguner.github.io/PublicPeek/) for folders and drops. It works offline after startup. A refresh needs the static files again. To try the sample entirely offline, extract the [offline ZIP](https://github.com/abdullahozguner/PublicPeek/releases/download/v0.3.0/PublicPeek-v0.3.0-offline.zip) and open `PublicPeek.html` in a browser. This [standalone trial](docs/REPORTS.md#standalone-offline-trial) supports the built-in project and import of one redacted report at a time. External project selection is disabled.
+
+To run the full app locally from source, use **Node.js 24.12+** with npm and Git. Only cloning and uncached dependency installation require network access.
+
+```sh
+git clone https://github.com/abdullahozguner/PublicPeek.git
+cd PublicPeek
+npm ci --ignore-scripts --no-audit --no-fund
+npm run build
+npm run preview
+```
+
+Open [localhost:4173](http://localhost:4173/). Stop the preview with Ctrl+C. If the port is busy, use `npm run preview -- --port 4174` and open the address printed by Vite. In PowerShell use `npm.cmd` if script execution is restricted. To build the separate sample, run `npm run build:offline`. See [static hosting](docs/HOSTING.md) for serving a prebuilt copy.
+
+## Compare Git histories
+
+A folder can look identical after two different histories. Open **View Git history report**. **After deletion** and **Control** finish with the same ten files. Only the first history contains an earlier address and sensitive path. **Limited scan** stops at the latest commit, so it misses both. A zero in an incomplete report is inconclusive.
+
+<details>
+  <summary>Watch the three synthetic reports change (12 seconds)</summary>
+
+  <p align="center"><img src="docs/media/history.gif" width="620" alt="After deletion counts one earlier email and one earlier sensitive path. Control counts neither. Limited scan warns that it missed the earlier commit."></p>
+</details>
+
+Try it in the source directory with Node.js 24.12+ and **Git 2.45+**. The demo and command work without installing npm packages.
+
+```sh
+node scripts/history-demo.ts
+node history/cli.ts --help
+```
+
+To inspect a trusted, self-contained local repository, replace the example path. Use a fresh UTF-8 output file **outside** every project you might share. Redirection can overwrite files.
+
+```sh
+node history/cli.ts --json "../my-project" > ../report.json
+```
+
+Choose **Import JSON** or try [a synthetic report](docs/examples/after.json). The browser never runs Git. It cannot verify the source or age of a report. Imported counts stay separate from the selection, AI text, ZIP and simulation. See the [command guide](docs/HISTORY.md) and [report examples](docs/REPORTS.md).
+
+## Limits
+
+- Hints can miss sensitive information or flag harmless text. Review paths and original contents before sharing. No check can guarantee safety.
+- The browser accepts up to 1,500 files and 32 MiB of non-Git data. Text scanning is limited to 512 KiB per file. Binary, unscanned and flagged files start excluded. Recognized Git metadata stays locked.
+- The command examines local HEAD and reachable parents, including merges. It skips file contents, working changes, messages and unrelated branches. Exit 0 means complete or an unborn HEAD, 2 incomplete and 1 unavailable or invalid usage.
+- GitHub Pages handles normal requests for the web app. Use a reviewed local build to avoid contacting a host when opening it. Read the [privacy model](PRIVACY.md).
+- Tested with synthetic inputs on Windows and Linux under WSL2. Touch layouts were emulated. Native macOS, Safari and physical phones remain unverified. See [environments and coverage](docs/VALIDATION.md).
+
+## Project
+
+[Releases and SHA-256 checksums](https://github.com/abdullahozguner/PublicPeek/releases/tag/v0.3.0) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Development](docs/DEVELOPMENT.md) · [Roadmap](ROADMAP.md)
+
+PublicPeek is available under the [MIT license](LICENSE). Bundled libraries, fonts and build helpers retain their [third-party notices](public/THIRD-PARTY-NOTICES.txt). There is no npm package.

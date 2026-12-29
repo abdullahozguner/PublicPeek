@@ -1,0 +1,61 @@
+{
+  "name": "publicpeek",
+  "version": "0.3.0",
+  "description": "Preview original ZIP files, masked AI text and a separate Git history report before sharing code.",
+  "license": "MIT",
+  "homepage": "https://abdullahozguner.github.io/PublicPeek/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abdullahozguner/PublicPeek.git"
+  },
+  "bugs": {
+    "url": "https://github.com/abdullahozguner/PublicPeek/issues"
+  },
+  "keywords": [
+    "privacy",
+    "developer-tools",
+    "offline",
+    "git-history",
+    "local-first",
+    "zip"
+  ],
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host localhost",
+    "build": "tsc --noEmit && vite build",
+    "build:offline": "node scripts/build-offline.mjs",
+    "preview": "vite preview --host localhost --port 4173 --strictPort",
+    "test": "vitest run && npm run test:history",
+    "test:history": "tsc -p tsconfig.history.json && node --test tests/history.node.ts",
+    "demo:history": "node scripts/history-demo.ts",
+    "test:browser": "npm run build:offline && playwright test",
+    "screenshots": "node scripts/screenshots.mjs && node scripts/review-images.mjs",
+    "format:check": "prettier --check src history tests scripts *.ts *.json index.html",
+    "verify:package": "node scripts/verify-package.mjs",
+    "check": "npm run test && npm run build && npm run test:browser"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "6.0.1",
+    "@fontsource-variable/jetbrains-mono": "6.0.1",
+    "lucide-react": "1.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "fflate": "0.8.4",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "vite": "8.4.6",
+    "vitest": "4.1.12"
+  }
+}

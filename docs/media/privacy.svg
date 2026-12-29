@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="App Local only" width="119" height="24" viewBox="0 0 119 24">
+  <rect width="119" height="24" rx="6" fill="#080E24"/>
+  <path fill="#FF8533" d="M42 0h71a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H42z"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600">
+    <text x="21" y="16" fill="#fff">App</text>
+    <text x="80.5" y="16" fill="#080E24">Local only</text>
+  </g>
+</svg>

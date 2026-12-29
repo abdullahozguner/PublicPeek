@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+<title id="title">PublicPeek</title>
+<rect width="128" height="128" rx="25" fill="#080E24"/>
+<path fill="#ff8533" d="M10 64Q31 27 64 27t54 37Q97 101 64 101T10 64Z"/>
+<circle cx="64" cy="64" r="26" fill="#080E24"/>
+<circle cx="64" cy="64" r="13" fill="white"/>
+<circle cx="79" cy="46" r="8" fill="white"/>
+</svg>

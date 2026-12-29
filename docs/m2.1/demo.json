@@ -1,0 +1,167 @@
+{
+  "before": {
+    "schemaVersion": 1,
+    "version": "0.2.1",
+    "status": "complete",
+    "scope": "Local HEAD and all reachable parents, including merges.",
+    "head": "branch",
+    "shallow": false,
+    "commitsExamined": 1,
+    "current": {
+      "author": "other",
+      "committer": "other",
+      "trackedFiles": 11,
+      "submoduleLinks": 0,
+      "sensitivePaths": 1
+    },
+    "historyIncludingHead": {
+      "author": {
+        "githubNoreply": 0,
+        "other": 1,
+        "unknown": 0
+      },
+      "committer": {
+        "githubNoreply": 0,
+        "other": 1,
+        "unknown": 0
+      },
+      "distinctGithubNoreplyAddresses": 0,
+      "githubNoreplyAddressesAbsentFromHead": 0,
+      "distinctOtherAddresses": 1,
+      "otherAddressesAbsentFromHead": 0,
+      "distinctSensitivePaths": 1,
+      "sensitivePathsAbsentFromHead": 0
+    },
+    "issues": [],
+    "limits": {
+      "commits": 10000,
+      "entries": 500000,
+      "metadataBytes": 134217728,
+      "objectBytes": 8388608,
+      "pathBytes": 4096,
+      "totalPathBytes": 67108864,
+      "depth": 128,
+      "seconds": 60
+    },
+    "excluded": [
+      "staged, unstaged and untracked changes",
+      "other branches and tags as starting points",
+      "file contents, commit messages and submodule history",
+      "remotes and actual GitHub visibility"
+    ],
+    "cautions": [
+      "Other addresses may belong to teams or bots. Noreply can identify accounts.",
+      "Filename rules can miss sensitive paths. This check cannot establish safety."
+    ]
+  },
+  "after": {
+    "schemaVersion": 1,
+    "version": "0.2.1",
+    "status": "complete",
+    "scope": "Local HEAD and all reachable parents, including merges.",
+    "head": "branch",
+    "shallow": false,
+    "commitsExamined": 2,
+    "current": {
+      "author": "githubNoreply",
+      "committer": "githubNoreply",
+      "trackedFiles": 10,
+      "submoduleLinks": 0,
+      "sensitivePaths": 0
+    },
+    "historyIncludingHead": {
+      "author": {
+        "githubNoreply": 1,
+        "other": 1,
+        "unknown": 0
+      },
+      "committer": {
+        "githubNoreply": 1,
+        "other": 1,
+        "unknown": 0
+      },
+      "distinctGithubNoreplyAddresses": 1,
+      "githubNoreplyAddressesAbsentFromHead": 0,
+      "distinctOtherAddresses": 1,
+      "otherAddressesAbsentFromHead": 1,
+      "distinctSensitivePaths": 1,
+      "sensitivePathsAbsentFromHead": 1
+    },
+    "issues": [],
+    "limits": {
+      "commits": 10000,
+      "entries": 500000,
+      "metadataBytes": 134217728,
+      "objectBytes": 8388608,
+      "pathBytes": 4096,
+      "totalPathBytes": 67108864,
+      "depth": 128,
+      "seconds": 60
+    },
+    "excluded": [
+      "staged, unstaged and untracked changes",
+      "other branches and tags as starting points",
+      "file contents, commit messages and submodule history",
+      "remotes and actual GitHub visibility"
+    ],
+    "cautions": [
+      "Other addresses may belong to teams or bots. Noreply can identify accounts.",
+      "Filename rules can miss sensitive paths. This check cannot establish safety."
+    ]
+  },
+  "control": {
+    "schemaVersion": 1,
+    "version": "0.2.1",
+    "status": "complete",
+    "scope": "Local HEAD and all reachable parents, including merges.",
+    "head": "branch",
+    "shallow": false,
+    "commitsExamined": 2,
+    "current": {
+      "author": "githubNoreply",
+      "committer": "githubNoreply",
+      "trackedFiles": 10,
+      "submoduleLinks": 0,
+      "sensitivePaths": 0
+    },
+    "historyIncludingHead": {
+      "author": {
+        "githubNoreply": 2,
+        "other": 0,
+        "unknown": 0
+      },
+      "committer": {
+        "githubNoreply": 2,
+        "other": 0,
+        "unknown": 0
+      },
+      "distinctGithubNoreplyAddresses": 1,
+      "githubNoreplyAddressesAbsentFromHead": 0,
+      "distinctOtherAddresses": 0,
+      "otherAddressesAbsentFromHead": 0,
+      "distinctSensitivePaths": 0,
+      "sensitivePathsAbsentFromHead": 0
+    },
+    "issues": [],
+    "limits": {
+      "commits": 10000,
+      "entries": 500000,
+      "metadataBytes": 134217728,
+      "objectBytes": 8388608,
+      "pathBytes": 4096,
+      "totalPathBytes": 67108864,
+      "depth": 128,
+      "seconds": 60
+    },
+    "excluded": [
+      "staged, unstaged and untracked changes",
+      "other branches and tags as starting points",
+      "file contents, commit messages and submodule history",
+      "remotes and actual GitHub visibility"
+    ],
+    "cautions": [
+      "Other addresses may belong to teams or bots. Noreply can identify accounts.",
+      "Filename rules can miss sensitive paths. This check cannot establish safety."
+    ]
+  }
+}

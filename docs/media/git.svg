@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Git CLI 2.45+" width="109" height="24" viewBox="0 0 109 24">
+  <rect width="109" height="24" rx="6" fill="#080E24"/>
+  <path fill="#FF8533" d="M57 0h46a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H57z"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600">
+    <text x="28.5" y="16" fill="#fff">Git CLI</text>
+    <text x="83" y="16" fill="#080E24">2.45+</text>
+  </g>
+</svg>
