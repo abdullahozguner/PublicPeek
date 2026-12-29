@@ -18,6 +18,7 @@ export function summary(files: Snapshot[], chosen: Selection) {
   return {
     selected,
     findings,
+    totalFindings: files.reduce((n, f) => n + f.findings.length, 0),
     ai,
     github,
     unscanned: files.filter(unscanned),

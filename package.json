@@ -1,7 +1,7 @@
 {
   "name": "publicpeek",
   "version": "0.3.0",
-  "description": "Preview original ZIP files, masked AI text and a separate Git history report before sharing code.",
+  "description": "Review a folder before sharing a ZIP or pasting code into AI. Preview masked text and inspect a separate Git history report locally.",
   "license": "MIT",
   "homepage": "https://abdullahozguner.github.io/PublicPeek/",
   "repository": {

@@ -84,6 +84,7 @@ describe('privacy hints', () => {
     expect(stats.ai).toHaveLength(10)
     expect(stats.github).toHaveLength(12)
     expect(stats.excluded).toBe(3)
+    expect(stats.totalFindings).toBe(5)
     expect(stats.findings).toBe(0)
     expect(stats.unscanned.map((f) => f.path)).toEqual(['public/texture.bin'])
     expect(files.find((f) => f.path === '.env.local')?.findings.map((h) => h.kind)).toEqual([
@@ -97,6 +98,7 @@ describe('privacy hints', () => {
     expect(after.selected).toHaveLength(11)
     expect(after.ai).toHaveLength(10)
     expect(after.github).toEqual(stats.github)
+    expect(after.totalFindings).toBe(5)
     expect(after.findings).toBe(3)
     expect(assemble(after.ai)).not.toMatch(/README\.md|texture\.bin|aria|Users/)
   })

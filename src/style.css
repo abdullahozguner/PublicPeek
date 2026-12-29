@@ -271,6 +271,34 @@ summary:hover {
   background: var(--hover);
   color: var(--ink);
 }
+.source {
+  color: var(--burn);
+}
+.source.icon {
+  display: inline-grid;
+  place-items: center;
+  color: inherit;
+}
+.source.icon svg {
+  width: 19px;
+  height: 19px;
+}
+.sample-tip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: -8px 0 14px;
+  padding: 2px 4px 2px 12px;
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  background: var(--warm);
+  color: var(--text);
+  font-size: 13px;
+}
+.sample-tip button {
+  flex-shrink: 0;
+}
 .privacy svg {
   color: var(--success);
   width: 15px;
@@ -1552,7 +1580,19 @@ body:has(dialog[open]) {
     padding-inline: 7px;
     gap: 6px;
   }
+  .brand {
+    font-size: 16px;
+    gap: 5px;
+  }
+  .brand img {
+    width: 26px;
+    height: 26px;
+  }
+  .tools {
+    gap: 0;
+  }
   .privacy {
+    white-space: nowrap;
     padding-inline: 3px;
   }
   .icon,

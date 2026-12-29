@@ -2,12 +2,11 @@
   <img src="src/logo.svg" width="72" height="72" alt="">
 </p>
 <h1 align="center">PublicPeek</h1>
-<p align="center"><strong>See what you’re about to share.</strong></p>
+<p align="center"><strong>Catch sensitive files before you share your code.</strong><br>Review ZIP exports, text for AI prompts and Git history in your browser or terminal.</p>
 <p align="center">
   <a href="https://github.com/abdullahozguner/PublicPeek/releases/tag/v0.3.0"><img src="docs/media/release.svg" height="21" alt="Release v0.3.0"></a>
   <a href="PRIVACY.md"><img src="docs/media/privacy.svg" height="21" alt="Local processing"></a>
-  <a href="#quickstart"><img src="docs/media/node.svg" height="21" alt="Node.js 24.12 or later"></a>
-  <a href="docs/HISTORY.md"><img src="docs/media/git.svg" height="21" alt="Git 2.45 or later for the history command"></a>
+  <a href="PRIVACY.md"><img src="docs/media/uploads.svg" height="21" alt="No file uploads"></a>
   <a href="LICENSE"><img src="docs/media/license.svg" height="21" alt="MIT license"></a>
 </p>
 <p align="center">
@@ -17,9 +16,9 @@
   <a href="#compare-git-histories">Git&nbsp;history</a>
 </p>
 
-Before you send a ZIP or paste code into a prompt, check what each recipient could see. PublicPeek inspects a folder in your browser, highlights possible secrets and lets you remove files before export. A separate read-only command checks what earlier Git commits could still reveal.
+**[Try the sample](https://abdullahozguner.github.io/PublicPeek/) without an account or your own files.** The sample has five findings. None are in the ZIP by default. Include `.env.local` to see two move into the selection. **The preview masks values. The ZIP keeps the originals.**
 
-**No account or upload required.** The [live app](https://abdullahozguner.github.io/PublicPeek/) opens a fictional project. Try the ZIP review without picking a file.
+**You deleted the file. Git remembers.** Open **[View Git history report](#compare-git-histories)** in the demo. Two projects end with the same ten files, but one history still contains a deleted sensitive path and an earlier email address.
 
 <picture>
   <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="docs/media/phone-dark.png">
@@ -48,11 +47,14 @@ Before you send a ZIP or paste code into a prompt, check what each recipient cou
 | AI text | Text from selected, scanned files with recognized matches masked. You decide whether to copy it. No AI service is connected. |
 | GitHub | A fixed simulation for the sample. Real folders show **Unknown** because a folder cannot establish tracking, ignore rules or repository visibility. |
 
-For your own files, choose or drop a folder, or use **Choose files** in the adjacent menu. Check the manifest against what you meant to share. Use `/` to search, Tab and arrow keys to navigate, Space to change a checkbox and Escape to close dialogs. On narrow screens switch between **Files** and **Inspect**.
+Choose or drop a folder, or use **Choose files** in the adjacent menu. PublicPeek creates ZIPs. To inspect files inside a trusted archive, extract it first. Check the manifest against what you meant to share. Use `/` to search, Tab and arrow keys to navigate, Space to change a checkbox and Escape to close dialogs. On narrow screens switch between **Files** and **Inspect**.
 
 ## Quickstart
 
 Choose the [full browser app](https://abdullahozguner.github.io/PublicPeek/) for folders and drops. It works offline after startup. A refresh needs the static files again. To try the sample entirely offline, extract the [offline ZIP](https://github.com/abdullahozguner/PublicPeek/releases/download/v0.3.0/PublicPeek-v0.3.0-offline.zip) and open `PublicPeek.html` in a browser. This [standalone trial](docs/REPORTS.md#standalone-offline-trial) supports the built-in project and import of one redacted report at a time. External project selection is disabled.
+
+<a href="#quickstart"><img src="docs/media/node.svg" height="21" alt="Node.js 24.12 or later"></a>
+<a href="docs/HISTORY.md"><img src="docs/media/git.svg" height="21" alt="Git 2.45 or later for the history command"></a>
 
 To run the full app locally from source, use **Node.js 24.12+** with npm and Git. Only cloning and uncached dependency installation require network access.
 
@@ -68,7 +70,13 @@ Open [localhost:4173](http://localhost:4173/). Stop the preview with Ctrl+C. If 
 
 ## Compare Git histories
 
-A folder can look identical after two different histories. Open **View Git history report**. **After deletion** and **Control** finish with the same ten files. Only the first history contains an earlier address and sensitive path. **Limited scan** stops at the latest commit, so it misses both. A zero in an incomplete report is inconclusive.
+The browser shows sample reports or a JSON report you import. The read-only command checks commit metadata and paths reachable from local `HEAD`. It skips file contents and unrelated branches.
+
+| Sample report | What it shows |
+| --- | --- |
+| **After deletion** | A committed file disappeared from the latest tree. Its path and an earlier email address still appear in history. |
+| **Control** | The same final files, with neither finding in history. |
+| **Limited scan** | Only the latest commit was checked. Zero findings here are inconclusive. |
 
 <details>
   <summary>Watch the three synthetic reports change (12 seconds)</summary>

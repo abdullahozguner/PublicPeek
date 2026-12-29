@@ -43,6 +43,7 @@ async function choose(page: Page, root: string) {
   expect(chooser.isMultiple()).toBeTruthy()
   await chooser.setFiles(root)
   await expect(page.getByRole('heading', { name: 'fictional-project' })).toBeVisible()
+  await expect(page.locator('.sample-tip')).toHaveCount(0)
 }
 async function start(page: Page) {
   await page.goto('/')
@@ -137,6 +138,18 @@ test('demo selection, masked text, simulation, ZIP review and complete reset', a
 }, info) => {
   await start(page)
   await expect(page.locator('.stats')).toContainText('10 included')
+  await expect(page.locator('.stats')).toContainText('5 findings (0 in ZIP)')
+  const source = page.getByRole('link', { name: /View source on GitHub/ })
+  await expect(source).toHaveAttribute('href', 'https://github.com/abdullahozguner/PublicPeek')
+  await expect(source).toHaveAttribute('rel', 'noopener noreferrer')
+  await button(page, 'Local only').click()
+  await expect(modal(page).getByRole('link')).toHaveAttribute(
+    'href',
+    'https://github.com/abdullahozguner/PublicPeek',
+  )
+  await page.keyboard.press('Escape')
+  await button(page, 'Dismiss sample tip').click()
+  await expect(page.locator('.sample-tip')).toHaveCount(0)
   await expect(tick(page, '.env.local')).not.toBeChecked()
   await tick(page, '.env.local').click()
   await expect(modal(page)).toContainText('original file')
@@ -144,7 +157,7 @@ test('demo selection, masked text, simulation, ZIP review and complete reset', a
   await expect(tick(page, '.env.local')).not.toBeChecked()
   await button(page, 'Review & include').click()
   await button(page, 'Include original').click()
-  await expect(page.locator('.stats')).toContainText('2 findings included')
+  await expect(page.locator('.stats')).toContainText('5 findings (2 in ZIP)')
   await button(page, 'File preview').click()
   await expect(page.locator('pre')).toContainText('[masked]')
   await expect(page.locator('body')).not.toContainText('example_placeholder_value')

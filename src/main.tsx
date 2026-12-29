@@ -27,10 +27,10 @@ import { ReviewError } from './paths'
 import { fromPicker, fromDrop, type Project } from './imports'
 import { displayPath, fileLabel, type Snapshot } from './scan'
 import { defaults, needsReview, summary } from './model'
-import { sample } from './sample'
+import { sample as sampleProject } from './sample'
 import { FileTree } from './FileTree'
 import { Inspector, Preview } from './Preview'
-import { About, ReviewDialog, type Action } from './Dialogs'
+import { SourceLink, About, ReviewDialog, type Action } from './Dialogs'
 import { Modal } from './Modal'
 import { HistoryDialog, type ReportState } from './HistoryDialog'
 import { version } from '../package.json'
@@ -50,7 +50,8 @@ function App() {
   const [report, setReport] = useState<ReportState>('after')
   const [error, setError] = useState('')
   // Keep reset-screen controls out of the tab order while the initial sample loads.
-  const [busy, setBusy] = useState('Reading files…')
+  const [busy, setBusy] = useState('Loading sample project…')
+  const [showTip, setShowTip] = useState(true)
   const [drag, setDrag] = useState(false)
   const [detail, setDetail] = useState(false)
   const [menu, setMenu] = useState(false)
@@ -97,7 +98,7 @@ function App() {
     cancel()
     setError(message)
   }
-  function run(job: Job, done: (result: Result) => void) {
+  function run(job: Job, done: (result: Result) => void, isSample = false) {
     const message =
       'files' in job
         ? 'Could not read the entire project. Choose a readable folder and try again.'
@@ -115,7 +116,7 @@ function App() {
       w.onmessage = ({ data }: MessageEvent<Result>) => {
         if (worker.current !== w) return
         if ('progress' in data && 'files' in job) {
-          setBusy('Checking files · ' + data.progress + ' of ' + job.files.length)
+          if (!isSample) setBusy('Checking files · ' + data.progress + ' of ' + job.files.length)
           return
         }
         cancel()
@@ -136,7 +137,7 @@ function App() {
   }
   async function load(read: (signal: AbortSignal) => Project | Promise<Project>, showReport = false) {
     reset()
-    setBusy('Reading files…')
+    setBusy(read === sampleProject ? 'Loading sample project…' : 'Reading files…')
     const control = (controller.current = new AbortController())
     try {
       const { files, name, flat, sample } = await read(control.signal)
@@ -154,14 +155,18 @@ function App() {
           )
         : files
       if (control.signal.aborted) return
-      run({ files: inputs }, (result) => {
-        if (!('files' in result) || result.files.length !== files.length) throw new Error()
-        const scanned = result.files
-        setFocus(scanned.find((f) => f.findings.length) || scanned[0])
-        setChosen(defaults(scanned))
-        setSession({ name, flat, sample, files: scanned })
-        if (showReport) setDialog('history')
-      })
+      run(
+        { files: inputs },
+        (result) => {
+          if (!('files' in result) || result.files.length !== files.length) throw new Error()
+          const scanned = result.files
+          setFocus(scanned.find((f) => f.findings.length) || scanned[0])
+          setChosen(defaults(scanned))
+          setSession({ name, flat, sample, files: scanned })
+          if (showReport) setDialog('history')
+        },
+        sample,
+      )
     } catch (err) {
       if (!control.signal.aborted)
         fail(
@@ -172,7 +177,7 @@ function App() {
     }
   }
   function demo() {
-    void load(() => sample())
+    void load(sampleProject)
   }
   function pick(many = false) {
     if (menu) more.current?.focus()
@@ -197,7 +202,7 @@ function App() {
     }
     document.addEventListener('pointerdown', dismiss)
     document.addEventListener('keydown', keyboard)
-    void load(sample, standalone)
+    void load(sampleProject, standalone)
     return () => {
       cancel()
       endDownload()
@@ -332,6 +337,7 @@ function App() {
               Local only
             </button>
             <span className="separator" />
+            {!standalone && <SourceLink icon />}
             <button
               className="icon"
               aria-label={'Switch to ' + (dark ? 'light' : 'dark') + ' theme'}
@@ -389,7 +395,8 @@ function App() {
                   </span>
                   <span>
                     <TriangleAlert className="gold" />
-                    {stats.findings} {stats.findings === 1 ? 'finding' : 'findings'} included
+                    {stats.totalFindings} {stats.totalFindings === 1 ? 'finding' : 'findings'}
+                    {stats.totalFindings > 0 && ' (' + stats.findings + ' in ZIP)'}
                   </span>
                   <span>
                     <CircleDashed />
@@ -409,6 +416,20 @@ function App() {
                 </button>
               </div>
             </div>
+            {session.sample && showTip && (
+              <div className="sample-tip">
+                <span>
+                  Uncheck a file, then open <strong>Review ZIP</strong>.
+                </span>
+                <button
+                  aria-label="Dismiss sample tip"
+                  className="icon"
+                  onClick={() => setShowTip(false)}
+                >
+                  <X />
+                </button>
+              </div>
+            )}
             {session.flat && (
               <div className="notice">
                 <Files />

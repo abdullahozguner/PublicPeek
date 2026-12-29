@@ -78,6 +78,28 @@ export function ReviewDialog({
   )
 }
 
+export function SourceLink({ icon = false }: { icon?: boolean }) {
+  return (
+    <a
+      href="https://github.com/abdullahozguner/PublicPeek"
+      target="_blank"
+      rel="noopener noreferrer"
+      referrerPolicy="no-referrer"
+      className={icon ? 'source icon' : 'source'}
+      aria-label="View source on GitHub (opens in a new tab)"
+      title="View source on GitHub"
+    >
+      {icon ? (
+        <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.39v-1.49c-2.23.49-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.49.05-.48.05-.48.8.06 1.23.83 1.23.83.71 1.23 1.87.88 2.33.67.07-.52.28-.88.51-1.08-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.74-3.66 3.94.29.25.55.74.55 1.49v2.31c0 .22.15.46.55.39A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+        </svg>
+      ) : (
+        'View source on GitHub'
+      )}
+    </a>
+  )
+}
+
 export function About({ close }: { close: () => void }) {
   return (
     <Modal title="Local processing" close={close}>
@@ -89,6 +111,12 @@ export function About({ close }: { close: () => void }) {
         <p>
           No uploads, telemetry or account. Files are treated as data. PublicPeek does not execute them
           or store your project in browser storage.
+          {import.meta.env.MODE !== 'offline' && (
+            <>
+              {' '}
+              <SourceLink />
+            </>
+          )}
         </p>
         <h3>
           <FolderOpen />

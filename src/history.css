@@ -1,7 +1,9 @@
 .open-history {
   min-height: 34px;
   padding-inline: 9px;
-  margin-right: -7px;
+  background: var(--warm);
+  border: 1px solid color-mix(in srgb, var(--burn) 35%, transparent);
+  font-weight: 600;
   color: var(--ink);
   gap: 7px;
   border-radius: 7px;
@@ -14,7 +16,7 @@
 }
 .open-history:hover {
   text-decoration: none;
-  background: var(--warm);
+  border-color: var(--burn);
 }
 .compare .section-title {
   margin-block: -6px -4px;
