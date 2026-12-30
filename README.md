@@ -2,7 +2,7 @@
   <img src="src/logo.svg" width="72" height="72" alt="">
 </p>
 <h1 align="center">PublicPeek</h1>
-<p align="center"><strong>Catch sensitive files before you share your code.</strong><br>Review ZIP exports, text for AI prompts and Git history in your browser or terminal.</p>
+<p align="center"><strong>Catch sensitive files before you share your code.</strong><br>Mask a pasted error, check a ZIP or inspect a local Git history report.</p>
 <p align="center">
   <a href="https://github.com/abdullahozguner/PublicPeek/releases/tag/v0.3.0"><img src="docs/media/release.svg" height="21" alt="Release v0.3.0"></a>
   <a href="PRIVACY.md"><img src="docs/media/privacy.svg" height="21" alt="Local processing"></a>
@@ -11,7 +11,8 @@
 </p>
 <p align="center">
   <strong><a href="https://abdullahozguner.github.io/PublicPeek/">Open&nbsp;live&nbsp;demo&nbsp;→</a></strong> ·
-  <a href="https://github.com/abdullahozguner/PublicPeek/releases/download/v0.3.0/PublicPeek-v0.3.0-offline.zip">Offline&nbsp;sample&nbsp;ZIP</a> ·
+  <a href="https://abdullahozguner.github.io/PublicPeek/#paste">Paste&nbsp;&amp;&nbsp;Mask</a> ·
+  <a href="https://github.com/abdullahozguner/PublicPeek/releases/download/v0.3.0/PublicPeek-v0.3.0-offline.zip">v0.3.0&nbsp;offline&nbsp;ZIP</a> ·
   <a href="#quickstart">Run&nbsp;locally</a> ·
   <a href="#compare-git-histories">Git&nbsp;history</a>
 </p>
@@ -26,6 +27,14 @@
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/desktop-dark.png">
   <img src="docs/media/desktop.png" alt="PublicPeek flags a sample configuration file. The tree shows ten selected originals. The comparison shows ten masked text files and twelve simulated GitHub files.">
 </picture>
+
+## Mask a terminal error
+
+[Open Paste & Mask](https://abdullahozguner.github.io/PublicPeek/#paste) and choose **Try example** → **Review text**. The preview keeps the HTTP 401 error and retry count. Three lines containing a credential, an email and a local path become `[masked]`.
+
+Check every remaining line. Use **Edit input** to remove anything the checks missed. Confirm **I reviewed the text above** and choose **Copy preview**. If clipboard access is unavailable, copy the selected preview manually. Clear the text or close the dialog when done.
+
+The app never reads the clipboard automatically. Text stays separate from the ZIP and Git report. [Limits and clipboard privacy](PRIVACY.md#paste--mask) · [Try the usability task](docs/PASTE_PILOT.md)
 
 ## Review a ZIP
 
@@ -51,7 +60,7 @@ Choose or drop a folder, or use **Choose files** in the adjacent menu. PublicPee
 
 ## Quickstart
 
-Choose the [full browser app](https://abdullahozguner.github.io/PublicPeek/) for folders and drops. It works offline after startup. A refresh needs the static files again. To try the sample entirely offline, extract the [offline ZIP](https://github.com/abdullahozguner/PublicPeek/releases/download/v0.3.0/PublicPeek-v0.3.0-offline.zip) and open `PublicPeek.html` in a browser. This [standalone trial](docs/REPORTS.md#standalone-offline-trial) supports the built-in project and import of one redacted report at a time. External project selection is disabled.
+Choose the [full browser app](https://abdullahozguner.github.io/PublicPeek/) for folders and drops. It works offline after startup. A refresh needs the static files again. The v0.3.0 download predates Paste & Mask and cannot import v0.4.0 reports. To try the earlier sample offline, extract the [offline ZIP](https://github.com/abdullahozguner/PublicPeek/releases/download/v0.3.0/PublicPeek-v0.3.0-offline.zip) and open `PublicPeek.html` in a browser. This [standalone trial](docs/REPORTS.md#standalone-offline-trial) supports the built-in project and import of one redacted report at a time. External project selection is disabled.
 
 <a href="#quickstart"><img src="docs/media/node.svg" height="21" alt="Node.js 24.12 or later"></a>
 <a href="docs/HISTORY.md"><img src="docs/media/git.svg" height="21" alt="Git 2.45 or later for the history command"></a>
@@ -105,7 +114,7 @@ Choose **Import JSON** or try [a synthetic report](docs/examples/after.json). Th
 - The browser accepts up to 1,500 files and 32 MiB of non-Git data. Text scanning is limited to 512 KiB per file. Binary, unscanned and flagged files start excluded. Recognized Git metadata stays locked.
 - The command examines local HEAD and reachable parents, including merges. It skips file contents, working changes, messages and unrelated branches. Exit 0 means complete or an unborn HEAD, 2 incomplete and 1 unavailable or invalid usage.
 - GitHub Pages handles normal requests for the web app. Use a reviewed local build to avoid contacting a host when opening it. Read the [privacy model](PRIVACY.md).
-- Tested with synthetic inputs on Windows and Linux under WSL2. Touch layouts were emulated. Native macOS, Safari and physical phones remain unverified. See [environments and coverage](docs/VALIDATION.md).
+- Paste & Mask was checked with fictional data in Chromium on Linux. Earlier v0.3.0 checks covered Windows and Linux under WSL2. Touch layouts were emulated. Native macOS, Safari and physical phones remain unverified. See [environments and coverage](docs/VALIDATION.md).
 
 ## Project
 

@@ -144,8 +144,9 @@ export function About({ close }: { close: () => void }) {
           Clearing a session
         </h3>
         <p>
-          Reset or reload to discard the project, report and selections from memory. Previously
-          downloaded files remain on your device.
+          Close Paste &amp; Mask to discard its text. Only Copy preview writes to the clipboard. Your
+          device may keep a copy. Reset or reload to discard the project, report and selections from
+          memory. Previously downloaded files remain on your device.
         </p>
       </div>
     </Modal>

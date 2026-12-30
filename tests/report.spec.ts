@@ -163,7 +163,7 @@ test('new CLI JSON reproduces the archived trees, earlier-only findings, control
     await button(page, 'Limited scan').click()
     await checkLimited(page)
     for (const [bytes, expected, table, name] of cases) {
-      expect(JSON.parse(bytes.toString())).toEqual({ ...expected, version: '0.3.0' })
+      expect(JSON.parse(bytes.toString())).toEqual({ ...expected, version: '0.4.0' })
       expect(bytes.equals(await readFile(resolve('docs/examples', name + '.json')))).toBe(true)
       await writeFile(info.outputPath(name + '.json'), bytes)
       await upload(page, bytes)
@@ -173,7 +173,7 @@ test('new CLI JSON reproduces the archived trees, earlier-only findings, control
       await expect(cells(page)).toHaveText([...table])
       if (expected.status === 'incomplete') await checkLimited(page)
       await dialog(page).getByText('Commit roles and coverage').click()
-      await expect(dialog(page)).toContainText('CLI v0.3.0 · Schema 1')
+      await expect(dialog(page)).toContainText('CLI v0.4.0 · Schema 1')
       await expect(dialog(page).locator('.roles td')).toHaveText(
         [expected.historyIncludingHead.author, expected.historyIncludingHead.committer].flatMap((x) =>
           [x.githubNoreply, x.other, x.unknown].map(String),
@@ -202,7 +202,7 @@ test('the stable viewer preserves older reports and rejects unknown versions wit
   await launch(page)
   await page.context().setOffline(true)
   await open(page)
-  for (const version of ['0.2.1', '0.2.2', '0.3.0-rc.1', '0.3.0']) {
+  for (const version of ['0.2.1', '0.2.2', '0.3.0-rc.1', '0.3.0', '0.4.0']) {
     await upload(page, value({ ...demo.after, version }))
     await expect(cells(page)).toHaveText(initial)
     await dialog(page).getByText('Commit roles and coverage').click()
@@ -233,7 +233,7 @@ test('invalid or oversized replacements clear results and never echo content, na
     value(demo),
     value([limited]),
     value({ ...limited, version: '0.3.0-rc.2' }),
-    value({ ...limited, version: '0.4.0' }),
+    value({ ...limited, version: '0.4.1' }),
     value({ ...limited, schemaVersion: 2 }),
     value({ ...limited, issues: [{ code: 'unexpected', message: raw }] }),
     value({ ...limited, commitsExamined: 0 }),

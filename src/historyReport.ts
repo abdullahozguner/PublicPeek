@@ -3,7 +3,7 @@ import { limits, messages, reportShape, totals, type Code, type Report } from '.
 
 export const maxReportBytes = 64 * 1024
 // New versions are admitted only after testing their actual CLI output.
-const versions = ['0.2.1', '0.2.2', '0.3.0-rc.1', '0.3.0']
+const versions = ['0.2.1', '0.2.2', '0.3.0-rc.1', '0.3.0', '0.4.0']
 export const supportedVersions =
   versions
     .slice(0, -1)

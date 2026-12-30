@@ -40,7 +40,15 @@ The included list puts files with findings and unscanned files first. A file wit
 
 ZIP uses relative paths, forward slashes, UTF-8 names, stored entries without compression, a fixed timestamp and no source permissions or comments. A single chosen root is omitted. Empty directories and filesystem metadata are absent. The reader blocks absolute paths, traversal, invalid segments, Windows device names, ambiguous normalized duplicates and file/directory conflicts. Extraction software and filesystem rules can vary.
 
-AI text uses path headings, masked preview text and blank lines. Decoding removes an initial UTF-8 BOM and normalizes line endings. Text may be paged. The app does not write to the clipboard. If you copy or share material yourself, the destination controls what happens next.
+AI text uses path headings, masked preview text and blank lines. Decoding removes an initial UTF-8 BOM and normalizes line endings. Text may be paged. The AI text view does not write to the clipboard. If you copy or share material yourself, the destination controls what happens next.
+
+## Paste & Mask
+
+You supply plain text by typing or pasting it. PublicPeek does not request clipboard reads. The dialog keeps the original in memory for editing, including while the preview is open. **Clear**, closing the dialog or reloading drops that state. This cannot guarantee erasure from browser memory, extensions or the operating system. Pasted text never becomes a project file, report, ZIP entry or URL parameter.
+
+The limit is 64 KiB of UTF-8, 2,000 lines and 4,096 UTF-16 code units per line. Unsupported controls and excessive matches stop the preview. The app removes common terminal color codes and normalizes line breaks. It masks entire matching lines and may mask the whole excerpt for private keys, notes or wrapped values. It can miss arbitrary identifiers, split secrets and unfamiliar formats. Check the result even when no matches are reported.
+
+Only **Copy preview** requests a clipboard write, after your confirmation. Editing resets approval. If a write fails, the app selects the preview for manual copying. The original may already be in clipboard history. A new copy does not clear that history or copies synchronized across devices. Use fictional input when trying the feature.
 
 ## What the browser cannot tell
 

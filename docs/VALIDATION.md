@@ -1,5 +1,17 @@
 # Release validation
 
+## v0.4.0 on main · 30 December 2026
+
+On Linux x64 with Node.js 24.24.0 and Git 2.56.1, 197 unit tests and 36 Git command tests passed. The production build, standalone HTML, package verification, history demo and formatting checks passed. The four schema 1 examples were regenerated from the CLI. The previous report versions remain readable in this viewer.
+
+All 38 Playwright browser tests passed against the production build with headless Chromium 158.0.8127.0 supplied through a local executable override. The first run identified a keyboard focus regression after project reset. The original test passed after restoring focus to **Choose folder**. The five [Paste & Mask browser tests](../tests/paste.spec.ts) cover approval, editing, denied clipboard access, offline use, project isolation, narrow layouts and automated accessibility checks.
+
+A separate isolated browser check compared actual clipboard text with the approved preview. Layout checks used widths of 320, 390, 540, 768, 1024, 1280 and 1440 CSS pixels. The [fictional usability task](PASTE_PILOT.md) was rehearsed offline after startup. The nickname survived detection as intended, and editing it out preserved the error and retry count. This rehearsal provides no human usability results.
+
+Windows, macOS, Safari, Firefox and physical devices were not retested for this change. The earlier results below apply only to v0.3.0.
+
+## Archived release
+
 **PublicPeek v0.3.0 · 29 December 2026.** These results cover local builds with fictional inputs. Counts are per environment, with intentional overlap. They describe the release checks and do not track future commits or the current state of the public site.
 
 ## Reproduction

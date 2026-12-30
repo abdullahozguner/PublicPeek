@@ -64,7 +64,7 @@ try {
     $path = Find-ReportEvidence "$key.json"
     $actual = [IO.File]::ReadAllText($path) | ConvertFrom-Json -AsHashtable
     $reference = $baseline[$key]
-    if ($reference.version -cne '0.2.1' -or $actual.version -cne '0.3.0'){throw 'Unexpected version.'}
+    if ($reference.version -cne '0.2.1' -or $actual.version -cne '0.4.0'){throw 'Unexpected version.'}
     $archive = Get-Content -LiteralPath "docs/m2.2/$key.json" -Raw | ConvertFrom-Json -AsHashtable
     if ($archive.version -cne '0.2.2') {throw 'Unexpected viewer example version.'}
     $reference.version = $archive.version

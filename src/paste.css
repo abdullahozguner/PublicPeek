@@ -1,0 +1,148 @@
+.paste-trigger svg,
+.paste-dialog .dialog-head h2 svg {
+  color: var(--burn);
+}
+.paste-dialog {
+  width: min(690px, 95vw);
+}
+.paste-dialog .dialog-body {
+  max-height: 92dvh;
+}
+.paste-body {
+  padding-top: 12px;
+}
+.paste-head,
+.paste-local,
+.paste-summary,
+.paste-confirm,
+.paste-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.paste-head {
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-weight: 620;
+}
+.paste-head button {
+  min-height: 34px;
+  gap: 6px;
+  color: var(--burn);
+}
+.paste-body textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  min-height: 100px;
+  height: clamp(135px, 31dvh, 320px);
+  padding: 14px;
+  border: 1px solid var(--key);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 13px/1.75 var(--mono);
+  tab-size: 2;
+  overflow-wrap: anywhere;
+  margin: 0 0 14px;
+}
+.paste-body textarea::placeholder {
+  color: var(--soft);
+}
+.paste-body textarea:read-only {
+  background: var(--hover);
+}
+.paste-local {
+  color: var(--success);
+  font-size: 13px;
+  font-weight: 540;
+}
+.paste-summary {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+  font-size: 13px;
+}
+.paste-summary strong {
+  margin-right: 6px;
+}
+.paste-summary span {
+  font-size: 12px;
+  padding: 2px 8px;
+  background: var(--warm);
+  color: var(--burn);
+  border-radius: 6px;
+  font-weight: 560;
+}
+.paste-confirm {
+  font-weight: 570;
+  cursor: pointer;
+  min-height: 34px;
+}
+.paste-confirm input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--burn);
+  cursor: pointer;
+}
+.paste-error {
+  margin: 8px 0;
+  color: var(--burn);
+  font-weight: 580;
+}
+.paste-actions {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  color: var(--soft);
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+  padding: 16px 24px;
+}
+.paste-status {
+  flex-basis: 100%;
+  color: var(--text);
+}
+.paste-status:empty {
+  display: none;
+}
+@media (max-width: 800px) {
+  .project-actions:has(.paste-trigger) {
+    flex-wrap: wrap;
+  }
+  .paste-dialog .paste-body textarea {
+    font-size: 16px;
+  }
+}
+@media (max-width: 560px) {
+  .project-actions > .btn.paste-trigger {
+    flex-basis: 100%;
+    order: 3;
+  }
+  .paste-actions {
+    padding: 12px;
+    gap: 8px;
+  }
+  .paste-actions .btn {
+    padding-inline: 9px;
+    font-size: 13px;
+    gap: 5px;
+    flex: 1;
+  }
+  .paste-actions span {
+    flex-basis: 100%;
+    text-align: center;
+  }
+}
+@media (max-height: 480px) {
+  .paste-dialog .dialog-body {
+    overflow-y: auto;
+    display: block;
+  }
+  .paste-body {
+    overflow: visible;
+  }
+  .paste-dialog .dialog-head {
+    padding-block: 6px;
+  }
+}

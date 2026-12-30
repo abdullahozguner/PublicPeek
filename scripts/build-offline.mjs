@@ -77,7 +77,7 @@ const samples = new Map()
 for (const name of ['before', 'after', 'control', 'limited']) {
   const bytes = await readFile('docs/examples/' + name + '.json')
   const report = decodeReport(bytes)
-  assert.equal(report.version, '0.3.0')
+  assert.equal(report.version, '0.4.0')
   assert.equal(report.status, name === 'limited' ? 'incomplete' : 'complete')
   samples.set(name, bytes)
 }

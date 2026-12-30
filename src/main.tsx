@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowRight,
+  ClipboardPaste,
   LockKeyhole,
   ChevronDown,
   Moon,
@@ -31,6 +32,7 @@ import { sample as sampleProject } from './sample'
 import { FileTree } from './FileTree'
 import { Inspector, Preview } from './Preview'
 import { SourceLink, About, ReviewDialog, type Action } from './Dialogs'
+import { PasteDialog } from './PasteDialog'
 import { Modal } from './Modal'
 import { HistoryDialog, type ReportState } from './HistoryDialog'
 import { version } from '../package.json'
@@ -39,7 +41,7 @@ import './review.css'
 import './history.css'
 
 type Session = { name: string; sample: boolean; flat: boolean; files: Snapshot[] }
-type Dialog = Action | 'privacy' | 'reset' | 'history' | null
+type Dialog = Action | 'privacy' | 'reset' | 'history' | 'paste' | null
 const standalone = import.meta.env.MODE === 'offline'
 function App() {
   const [dark, setDark] = useState(() => matchMedia('(prefers-color-scheme: dark)').matches)
@@ -135,7 +137,10 @@ function App() {
       fail(message)
     }
   }
-  async function load(read: (signal: AbortSignal) => Project | Promise<Project>, showReport = false) {
+  async function load(
+    read: (signal: AbortSignal) => Project | Promise<Project>,
+    startDialog: 'history' | 'paste' | null = null,
+  ) {
     reset()
     setBusy(read === sampleProject ? 'Loading sample project…' : 'Reading files…')
     const control = (controller.current = new AbortController())
@@ -163,7 +168,7 @@ function App() {
           setFocus(scanned.find((f) => f.findings.length) || scanned[0])
           setChosen(defaults(scanned))
           setSession({ name, flat, sample, files: scanned })
-          if (showReport) setDialog('history')
+          if (startDialog) setDialog(startDialog)
         },
         sample,
       )
@@ -202,7 +207,7 @@ function App() {
     }
     document.addEventListener('pointerdown', dismiss)
     document.addEventListener('keydown', keyboard)
-    void load(sampleProject, standalone)
+    void load(sampleProject, location.hash === '#paste' ? 'paste' : standalone ? 'history' : null)
     return () => {
       cancel()
       endDownload()
@@ -261,6 +266,12 @@ function App() {
         panel?.scrollIntoView({ block: 'nearest' })
       })
   }
+  const paste = (
+    <button className="btn paste-trigger" onClick={() => setDialog('paste')}>
+      <ClipboardPaste />
+      Paste &amp; Mask
+    </button>
+  )
   const picker = !standalone && (
     <div
       className="picker"
@@ -406,6 +417,7 @@ function App() {
                 </div>
               </div>
               <div className="project-actions">
+                {paste}
                 {picker}
                 <button
                   className="btn primary"
@@ -499,6 +511,7 @@ function App() {
                   : 'Drop a folder here to see what you’re about to share.'}
               </p>
               <div className="project-actions">
+                {paste}
                 {picker}
                 <button className="btn" onClick={demo}>
                   <FlaskConical />
@@ -535,7 +548,9 @@ function App() {
           ZIP download started
         </div>
       )}
-      {dialog === 'privacy' ? (
+      {dialog === 'paste' ? (
+        <PasteDialog close={close} />
+      ) : dialog === 'privacy' ? (
         <About close={close} />
       ) : dialog === 'history' ? (
         <HistoryDialog state={report} onChange={setReport} close={close} />
@@ -556,7 +571,11 @@ function App() {
               onClick={() => {
                 reset()
                 requestAnimationFrame(() =>
-                  document.querySelector<HTMLButtonElement>('.empty .project-actions button')?.focus(),
+                  document
+                    .querySelector<HTMLButtonElement>(
+                      standalone ? '.empty .project-actions button' : '.empty .picker button',
+                    )
+                    ?.focus(),
                 )
               }}
             >

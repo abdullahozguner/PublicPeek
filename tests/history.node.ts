@@ -58,7 +58,7 @@ function json(args: string[], status = 0, env = process.env): Report {
   const report = JSON.parse(bytes)
   assert.equal(decodeReport(Buffer.from(bytes)).status, report.status)
   assert.equal(report.schemaVersion, 1)
-  assert.equal(report.version, '0.3.0')
+  assert.equal(report.version, '0.4.0')
   return report
 }
 function code(report: Report, expected: string) {
@@ -383,7 +383,7 @@ test('invalid repository, flags and remote-like input are rejected without echoi
   code(json(['--unknown-' + fictional], 1), 'usage')
   code(json([f.dir, f.dir], 1), 'usage')
   code(json([], 1), 'usage')
-  assert.equal(command(['--version']).trim(), '0.3.0')
+  assert.equal(command(['--version']).trim(), '0.4.0')
   assert.match(command(['--help']), /Exit 2/)
   assert.match(command(['--help']), /Git 2\.45 or newer/)
 })

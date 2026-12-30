@@ -71,10 +71,11 @@ describe('single redacted report', () => {
       expect(JSON.stringify(view)).not.toContain('message')
       expect(read({ ...r, version: '0.2.2' })).toEqual({ ...view, version: '0.2.2' })
       expect(read({ ...r, version: '0.3.0-rc.1' })).toEqual({ ...view, version: '0.3.0-rc.1' })
+      expect(read({ ...r, version: '0.4.0' })).toEqual({ ...view, version: '0.4.0' })
       expect(read({ ...r, version: '0.3.0' })).toEqual({ ...view, version: '0.3.0' })
     },
   )
-  it.each(['0.3.0-rc.2', '0.3.0+local', '0.3.1', '0.4.0', 'v0.3.0', '0.3.0 ', '0.3.0\u0000'])(
+  it.each(['0.3.0-rc.2', '0.3.0+local', '0.3.1', '0.4.1', 'v0.3.0', '0.3.0 ', '0.3.0\u0000'])(
     'rejects unreviewed producer %j even for a valid schema 1 report',
     (version) => reject({ ...after, version }),
   )

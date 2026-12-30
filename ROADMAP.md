@@ -2,7 +2,9 @@
 
 ## Now
 
-[v0.3.0](CHANGELOG.md) brings together three independent tasks. Review the files in a local folder, compare a ZIP with masked text, and inspect a redacted report of earlier Git commits. The [live app](https://abdullahozguner.github.io/PublicPeek/) and [offline sample](docs/REPORTS.md#standalone-offline-trial) use the same fictional project.
+[Paste & Mask](https://abdullahozguner.github.io/PublicPeek/#paste) is available on the live site and in builds from main. Next, [test one fictional error with five volunteers](docs/PASTE_PILOT.md) before extending the feature.
+
+The [v0.3.0 release](CHANGELOG.md) brings together three independent tasks. Review the files in a local folder, compare a ZIP with masked text, and inspect a redacted report of earlier Git commits. The [live app](https://abdullahozguner.github.io/PublicPeek/) and [offline sample](docs/REPORTS.md#standalone-offline-trial) use the same fictional project.
 
 ## Areas to explore
 

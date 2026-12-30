@@ -27,7 +27,7 @@ Open **Commit roles and coverage** to see author and committer occurrences separ
 node history/cli.ts --json "../my-project" > ../report.json
 ```
 
-The picker accepts one UTF-8 JSON object up to 64 KiB from schema 1 of CLI v0.2.1, v0.2.2, v0.3.0-rc.1 or v0.3.0. Unknown versions are rejected. An initial UTF-8 byte order mark is accepted. The demo command returns a wrapper around multiple reports and cannot be imported as one file. Use the CLI’s individual JSON output without editing or translating its fields. The viewer checks consistency and never authenticates the producer, repository, date or accuracy of a report. An imported result may be outdated or unrelated to the selected project.
+The picker accepts one UTF-8 JSON object up to 64 KiB from schema 1 of CLI v0.2.1, v0.2.2, v0.3.0-rc.1, v0.3.0 or v0.4.0. Unknown versions are rejected. An initial UTF-8 byte order mark is accepted. The demo command returns a wrapper around multiple reports and cannot be imported as one file. Use the CLI’s individual JSON output without editing or translating its fields. The viewer checks consistency and never authenticates the producer, repository, date or accuracy of a report. An imported result may be outdated or unrelated to the selected project.
 
 ## Understand the limits
 
@@ -39,7 +39,9 @@ The browser keeps the report separate from the project tree, masked text, GitHub
 
 ## Standalone offline trial
 
-Extract the [offline sample ZIP](https://github.com/abdullahozguner/PublicPeek/releases/download/v0.3.0/PublicPeek-v0.3.0-offline.zip) and open **PublicPeek.html** in a browser that runs local JavaScript. No network, installation, server or Git is needed after extraction. A document viewer or archive preview may show only a blank page. Try the supplied synthetic examples first.
+For the current examples below, run `npm run build` and `npm run build:offline` after [installing the dependencies](../README.md#quickstart). Open `offline/PublicPeek.html`. The four example JSON files are in the same directory.
+
+For the earlier v0.3.0 viewer, use the matching JSON files included in its archive. That viewer rejects the v0.4.0 examples linked below. Extract the [offline sample ZIP](https://github.com/abdullahozguner/PublicPeek/releases/download/v0.3.0/PublicPeek-v0.3.0-offline.zip) and open **PublicPeek.html** in a browser that runs local JavaScript. No network, installation, server or Git is needed after extraction. A document viewer or archive preview may show only a blank page. Try the supplied synthetic examples first.
 
 - Switch among the three histories and open the coverage details.
 - Import [before.json](examples/before.json), replace it with [after.json](examples/after.json), then compare [control.json](examples/control.json) and [limited.json](examples/limited.json). These four files are individual CLI outputs. The first one precedes the deletion and has 11 tracked files. The remaining three have ten.

@@ -25,7 +25,7 @@ try {
     await page.goto('http://localhost:4191/')
     await page.getByText('Sample project', { exact: true }).waitFor()
     await page.evaluate(() => document.fonts.ready)
-    assert.equal(await page.locator('.brand span').textContent(), baseline ? 'v0.1.0' : 'v0.3.0')
+    assert.equal(await page.locator('.brand span').textContent(), baseline ? 'v0.1.0' : 'v0.4.0')
     await page.context().setOffline(true)
     for (const name of ['.env.local', 'public/texture.bin']) {
       await click(page.getByRole('checkbox', { name: 'Include ' + name, exact: true }))
